@@ -112,3 +112,5 @@ Repository
 ------------------------------------------------------------
 
 https://github.com/ofc-tec/turtlebot_mpc
+[![Watch the video](https://img.youtube.com/vi/nve8N6-VBs4/0.jpg)](https://youtu.be/nve8N6-VBs4)
+
