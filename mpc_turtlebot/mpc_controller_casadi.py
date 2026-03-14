@@ -6,7 +6,7 @@ Simple Path-Following MPC (CasADi + IPOPT) for a unicycle in ODOM frame.
 ROS:
 - Sub: /drawn_plan (nav_msgs/Path)  [odom]
 - Sub: /odom       (nav_msgs/Odometry)
-- Pub: /cmd_vel    (geometry_msgs/TwistStamped)
+- Pub: /cmd_vel    (geometry_msgs/TwistS)
 
 Behavior:
 - Uses a “carrot” point: advance along the path by a fixed distance ahead of the closest path point.
@@ -22,7 +22,7 @@ import rclpy
 from rclpy.node import Node
 
 from nav_msgs.msg import Path, Odometry
-from geometry_msgs.msg import TwistStamped
+from geometry_msgs.msg import Twist
 
 
 # ----------------- small utils -----------------
@@ -83,7 +83,7 @@ class SimplePathMPCCasadi(Node):
         # ---------- ROS I/O ----------
         self.sub_path = self.create_subscription(Path, "/drawn_plan", self.path_cb, 10)
         self.sub_odom = self.create_subscription(Odometry, "/odom", self.odom_cb, 20)
-        self.pub_cmd = self.create_publisher(TwistStamped, "/cmd_vel", 10)
+        self.pub_cmd = self.create_publisher(Twist, "/cmd_vel", 10)
 
         # ---------- state ----------
         self.have_pose = False
@@ -135,11 +135,9 @@ class SimplePathMPCCasadi(Node):
     # ---------- cmd publish ----------
 
     def publish_cmd(self, v, w):
-        m = TwistStamped()
-        m.header.stamp = self.get_clock().now().to_msg()
-        m.header.frame_id = "base_link"
-        m.twist.linear.x = float(v)
-        m.twist.angular.z = float(w)
+        m = Twist()
+        m.linear.x = float(v)
+        m.angular.z = float(w)
         self.pub_cmd.publish(m)
 
     # ---------- path helpers ----------
